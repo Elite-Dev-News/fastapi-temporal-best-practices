@@ -1,8 +1,8 @@
 # FastAPI + Temporal best practices (Python SDK)
 
-The full code from the Elite Dev News video **FastAPI + Temporal Best Practices (Python SDK)**.
+The full code from the Elite Dev News video **FastAPI Temporal Best Practices: Background Jobs That Survive Crashes (Python)**.
 
-Video: (link added after upload)
+Video: https://youtu.be/K3Pmd5AxQJA
 
 A small orders API on [FastAPI](https://fastapi.tiangolo.com) that hands its background work to
 [Temporal](https://temporal.io) instead of running it inside the web process. `POST /orders` starts an
@@ -108,22 +108,14 @@ The current `orders/activities.py` with `_steps/5b-graceful/worker.py` gives
 
 ## Chapters → code
 
-(Chapter titles are filled in after upload.)
-
 | Chapter in the video | Code |
 | --- | --- |
-| Why BackgroundTasks lose work | [_steps/0-bgtasks/main.py](_steps/0-bgtasks/main.py) |
-| One client in the lifespan, start don't execute | [orders/main.py](orders/main.py), [orders/client.py](orders/client.py) |
-| Workflow, activities and the worker | [orders/workflows.py](orders/workflows.py), [orders/activities.py](orders/activities.py), [orders/worker.py](orders/worker.py) |
-| Killing the worker mid-charge | [orders/workflows.py](orders/workflows.py) (`heartbeat_timeout`) |
-| A status endpoint that doesn't hang | [orders/status.py](orders/status.py) |
-| Double clicks: workflow IDs, conflict and reuse policies | [orders/main.py](orders/main.py), [_steps/4a-uuid4](_steps/4a-uuid4/main.py), [_steps/4c-use-existing](_steps/4c-use-existing/main.py) |
-| Graceful shutdown | [orders/worker.py](orders/worker.py) |
-| Blocking the worker's event loop | [orders/activities.py](orders/activities.py), [_steps/6a-blocking-async](_steps/6a-blocking-async/activities.py) |
-| The workflow sandbox | [orders/workflows.py](orders/workflows.py), [_steps/7-httpx-in-workflow](_steps/7-httpx-in-workflow/workflows.py) |
-| Stuck vs failed: ApplicationError | [orders/workflows.py](orders/workflows.py), [_steps/8-valueerror](_steps/8-valueerror/workflows.py) |
-| Pydantic and Decimal | [orders/models.py](orders/models.py), [orders/client.py](orders/client.py) |
-| Tests | [tests/](tests) |
+| [1:17 FastAPI BackgroundTasks Lose Jobs on Restart](https://youtu.be/K3Pmd5AxQJA?t=77) | [_steps/0-bgtasks/main.py](_steps/0-bgtasks/main.py) |
+| [3:06 Start a Temporal Workflow from FastAPI (Lifespan Client, 202)](https://youtu.be/K3Pmd5AxQJA?t=186) | [orders/client.py](orders/client.py), [orders/main.py](orders/main.py), [orders/status.py](orders/status.py), [orders/workflows.py](orders/workflows.py) (`heartbeat_timeout`) |
+| [6:35 Idempotent FastAPI Endpoints with Temporal Workflow IDs](https://youtu.be/K3Pmd5AxQJA?t=395) | [orders/main.py](orders/main.py), [_steps/4a-uuid4](_steps/4a-uuid4/main.py), [_steps/4c-use-existing](_steps/4c-use-existing/main.py) |
+| [9:15 Temporal Python Worker: Graceful Shutdown and a Frozen Event Loop](https://youtu.be/K3Pmd5AxQJA?t=555) | [orders/worker.py](orders/worker.py), [orders/activities.py](orders/activities.py), [_steps/6a-blocking-async](_steps/6a-blocking-async/activities.py) |
+| [11:57 Temporal Python Sandbox Errors and Workflows Stuck Forever](https://youtu.be/K3Pmd5AxQJA?t=717) | [orders/workflows.py](orders/workflows.py), [_steps/7-httpx-in-workflow](_steps/7-httpx-in-workflow/workflows.py), [_steps/8-valueerror](_steps/8-valueerror/workflows.py) |
+| [13:53 Pydantic Data Converter and Testing Temporal with pytest](https://youtu.be/K3Pmd5AxQJA?t=833) | [orders/models.py](orders/models.py), [orders/client.py](orders/client.py), [tests/](tests) |
 
 ## License
 
