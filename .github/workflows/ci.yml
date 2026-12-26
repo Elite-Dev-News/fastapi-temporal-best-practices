@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --locked
+      - name: ruff
+        run: |
+          uv run ruff format --check .
+          uv run ruff check .
+      - name: Tests (the time-skipping test server downloads itself, no Docker needed)
+        run: uv run pytest -q

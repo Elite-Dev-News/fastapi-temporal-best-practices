@@ -1,0 +1,33 @@
+[project]
+name = "fastapi-temporal-best-practices"
+version = "0.1.0"
+description = "Durable order processing with FastAPI and Temporal"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.168.5",
+    "pydantic>=2.14,<2.15",
+    "temporalio==1.38.0",
+    "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 80
+extend-exclude = ["_steps"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
